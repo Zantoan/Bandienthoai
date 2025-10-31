@@ -1,0 +1,52 @@
+doctype html
+html
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title Giỏ hàng của bạn
+    link(rel="stylesheet", href="/public/style.css")
+  body
+    header
+      .logo 
+        a(href="/") TOAN MOBILE
+      nav
+        ul
+          li: a(href="/") Trang chủ
+          li: a(href="/products") Sản phẩm
+          li: a(href="/cart" class="active") Giỏ hàng
+          if user && (user.role == 'admin' || user.role == 'sale')
+            li: a(href="/admin") Quản trị
+      .auth
+        if user
+          span Xin chào #{user.fullname}
+          a(href="/logout") Đăng xuất
+        else
+          a(href="/login") Đăng nhập
+
+    .container
+      h2 Giỏ hàng của bạn
+
+      if cart && cart.length
+        ul.manage-list
+          each item in cart
+            li.manage-item
+              img.thumb(src=item.image || "/public/uploads/no-image.png", alt=item.name)
+              .info
+                strong #{item.name}
+                span Giá: #{item.price.toLocaleString()}₫
+                span Số lượng: #{item.quantity}
+                span Thành tiền: #{(item.price * item.quantity).toLocaleString()}₫
+              .actions
+                a.btn-delete(href=`/cart/remove/${item._id}`, onclick="return confirm('Xóa sản phẩm này khỏi giỏ hàng?')") ❌ Xóa
+        .total-box
+          - let total = 0
+          - for (let i = 0; i < cart.length; i++) total += cart[i].price * cart[i].quantity
+          p.tong-tien Tổng cộng: 
+            strong #{total.toLocaleString()}₫
+          form(action="/checkout", method="post")
+            button.btn-add(type="submit") Thanh toán ngay 
+      else
+        p Không có sản phẩm nào trong giỏ hàng.
+
+    footer
+      p © 2025 Toàn Mobile. All rights reserved.

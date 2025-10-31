@@ -1,0 +1,53 @@
+doctype html
+html
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title Quản lý liên hệ - Toàn Mobile
+    link(rel="stylesheet", href="/public/style.css")
+  body
+    header
+      .logo
+        a(href="/admin") TOAN MOBILE - ADMIN
+      nav
+        ul
+          li: a(href="/admin/users") Quản lý người dùng
+          li: a(href="/admin/manage-products") Quản lý sản phẩm
+          li: a(href="/admin/manage-contacts" class="active") Quản lý liên hệ
+          li: a(href="/admin/orders") Quản lý đơn hàng
+      .auth
+        if user
+          span Xin chào #{user.fullname}
+          a(href="/logout") Đăng xuất
+
+    .container
+      h2 Quản lý liên hệ từ khách hàng
+
+      if contacts.length
+        table
+          thead
+            tr
+              th STT
+              th Họ và tên
+              th Email
+              th Nội dung
+              th Ngày gửi
+              th Thao tác
+          tbody
+            each contact, index in contacts
+              tr
+                td #{index + 1}
+                td #{contact.name}
+                td #{contact.email}
+                td #{contact.message}
+                td #{contact.createdAt ? contact.createdAt.toLocaleString() : '---'}
+                td 
+                  form(action=`/admin/manage-contacts/delete/${contact._id}`, method="post", onsubmit="return confirm('Xóa liên hệ này?')")
+                    button.btn-delete(type="submit") 🗑 Xóa
+      else
+        p.text-muted Chưa có liên hệ nào từ khách hàng.
+
+      a.back-btn(href="/admin")  Quay lại trang quản trị
+
+    footer
+      p © 2025 Toàn Mobile. All rights reserved.

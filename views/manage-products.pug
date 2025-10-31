@@ -1,0 +1,44 @@
+doctype html
+html
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title Quản lý sản phẩm
+    link(rel="stylesheet", href="/public/style.css")
+  body
+    header
+      .logo 
+        a(href="/") TOAN MOBILE
+      nav
+        ul
+          li: a(href="/") Trang chủ
+          li: a(href="/products") Sản phẩm
+          li: a(href="/manage-products" class="active") Quản lý sản phẩm
+          li: a(href="/admin") Quản trị
+      .auth
+        if user
+          span Xin chào #{user.fullname}
+          a(href="/logout") Đăng xuất
+        else
+          a(href="/login") Đăng nhập
+
+    .container
+      h2 Quản lý sản phẩm
+      a.btn-add(href="/admin/manage-products/create-product") Thêm sản phẩm mới
+
+      if products && products.length
+        ul.manage-list
+          each p in products
+            li.manage-item
+              img.thumb(src=p.image|| "/public/uploads/no-image.png", alt=p.name)
+              .info
+                strong #{p.name}
+                span #{p.price.toLocaleString()}₫
+              .actions
+                a.btn-edit(href=`/admin/manage-products/update-product/${p._id}`) ✏️ Sửa
+                a.btn-delete(href=`/admin/manage-products/delete-product/${p._id}`, onclick="return confirm('Xóa sản phẩm này?')") ❌ Xóa
+      else
+        p Không có sản phẩm nào.
+
+    footer
+      p © 2025 Toàn Mobile. All rights reserved.

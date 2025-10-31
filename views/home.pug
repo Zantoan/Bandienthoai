@@ -1,0 +1,99 @@
+doctype html
+html
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title Toàn Mobile - Trang chủ
+    link(rel="stylesheet", href="/public/style.css")
+  body
+    header
+      .logo 
+        a(href="/") TOAN MOBILE
+      nav
+        ul
+          li: a(href="/") Trang chủ
+          li: a(href="/products") Sản phẩm
+          li: a(href="/contact") Liên hệ
+          if user
+            li: a(href="/cart") Giỏ hàng
+            li: a(href="/orders") Đơn hàng của tôi
+      .auth
+        if user
+          span Xin chào #{user.fullname}
+          if user.role == 'admin' || user.role == 'sale'
+            a(href="/admin") Quản trị
+          a(href="/logout") Đăng xuất
+        else
+          a(href="/login") Đăng nhập
+          span |
+          a(href="/register") Đăng ký
+
+    .search-bar
+      form(action="/search", method="get")
+        input(type="text", name="q", placeholder="Tìm kiếm sản phẩm ...")
+        button(type="submit") 🔍
+    // PHẦN BANNER ĐỘNG
+    if banners && banners.length
+      .banner-container
+        each banner, i in banners
+          .banner-item(class=(i === 0 ? 'active' : ''))
+            img(src=banner.image, alt=banner.title)
+            if banner.title
+              .banner-title= banner.title
+    section.featured
+      h2 Sản phẩm nổi bật
+      ul.product-grid
+        li
+          img(src="/public/img/iphone-11-pro-max-vang.jpg", alt="iPhone 11 pro max màu vàng")
+          h3 iPhone 11 Pro Max - Vàng
+          p.price 6.000.000₫
+          .actions
+            a.btn-buy(href="/buy/iphone-11-pro-max") Mua 
+            a.btn-cart(href="/cart/add/iphone-11-pro-max")  🛒
+        li
+          img(src="/public/img/iphone-11-pro-xanh.jpg", alt="iPhone 11 Pro màu xanh")
+          h3 iPhone 11 Pro - Xanh
+          p.price 6.500.000₫
+          .actions
+            a.btn-buy(href="/buy/iphone-11-pro") Mua 
+            a.btn-cart(href="/cart/add/iphone-11-pro") 🛒
+        li
+          img(src="/public/img/iphone-11-tim.jpg", alt="iPhone 11 màu tím")
+          h3 iPhone 11 - Tím
+          p.price 5.000.000₫
+          .actions
+            a.btn-buy(href="/buy/iphone-11") Mua 
+            a.btn-cart(href="/cart/add/iphone-11") 🛒
+        li
+          img(src="/public/img/iphone-12-pro-vang.jpg", alt="iPhone 12 Pro Max vàng")
+          h3 iPhone 12 Pro Max - Vàng
+          p.price 7.000.000₫
+          .actions
+            a.btn-buy(href="/buy/iphone-12-pro-max") Mua 
+            a.btn-cart(href="/cart/add/iphone-12-pro-max")  🛒
+        li
+          img(src="/public/img/iphone-12-xanh.jpg", alt="iPhone 12 thường xanh")
+          h3 iPhone 12 xanh
+          p.price 7.500.000₫
+          .actions
+            a.btn-buy(href="/buy/iphone-12") Mua 
+            a.btn-cart(href="/cart/add/iphone-12") 🛒
+        li
+          img(src="/public/img/iphone-13-pro-max-old-blue.jpg", alt="iPhone 13 Pro Max  cũ xanh")
+          h3 iPhone 13 Pro Max cũ xanh
+          p.price 8.000.000₫
+          .actions
+            a.btn-buy(href="/buy/iphone-13-pro-max") Mua
+            a.btn-cart(href="/cart/add/iphone-13-pro-max")  🛒
+
+    footer
+      p © 2025 Toàn Mobile. All rights reserved.
+
+script.
+  const items = document.querySelectorAll('.banner-item');
+  let current = 0;
+  setInterval(() => {
+    items[current].classList.remove('active');
+    current = (current + 1) % items.length;
+    items[current].classList.add('active');
+  }, 6666);

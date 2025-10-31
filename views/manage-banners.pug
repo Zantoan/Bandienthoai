@@ -1,0 +1,42 @@
+doctype html
+html
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title Quản lý banner - Toàn Mobile
+    link(rel="stylesheet", href="/public/style.css")
+  body
+    header
+      .logo 
+        a(href="/") TOAN MOBILE
+      nav
+        ul
+          li: a(href="/") Trang chủ
+          li: a(href="/products") Sản phẩm
+          li: a(href="/admin/manage-banners" class="active") Quản lý banner
+          li: a(href="/admin") Quản trị
+      .auth
+        if user
+          span Xin chào #{user.fullname}
+          a(href="/logout") Đăng xuất
+        else
+          a(href="/login") Đăng nhập
+
+    .container
+      h2 Quản lý banner
+      a.btn-add(href="/admin/manage-banners/create-banner") Thêm banner mới
+
+      if banners && banners.length
+        ul.manage-list
+          each b in banners
+            li.manage-item
+              img.thumb(src=b.image || "/public/uploads/no-image.png", alt=b.title)
+              .info
+                strong #{b.title || 'Không có tiêu đề'}
+              .actions
+                a.btn-delete(href=`/admin/manage-banners/delete-banner/${b._id}`, onclick="return confirm('Xóa banner này?')") ❌ Xóa
+      else
+        p Không có banner nào.
+
+    footer
+      p © 2025 Toàn Mobile. All rights reserved.

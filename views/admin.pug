@@ -1,0 +1,25 @@
+doctype html
+html
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title Admin Dashboard
+    link(rel="stylesheet", href="/public/style.css")
+  body
+    .admin-container
+      // Sidebar
+      .sidebar
+        h2.logo ADMIN PANEL
+        ul.menu
+          li: a(href="/") Trang chủ  
+          li: a(href="/admin/users")  Quản lý Users
+          li: a(href="/admin/manage-products") Quản lý Sản phẩm
+          li: a(href="/admin/manage-banners")  Quản lý Banner
+          li: a(href="/admin/manage-orders") Quản lý Đơn hàng
+          li: a(href="/admin/manage-contacts") Phản hồi của khách hàng
+          li: a.logout(href="/logout") Đăng xuất
+
+      // MAIN CONTENT
+      .main
+        h1 Chào mừng đến Trang Quản Trị
+        p Hãy chọn một chức năng bên sidebar để bắt đầu.

@@ -1,0 +1,61 @@
+doctype html
+html
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title Liên hệ - Toàn Mobile
+    link(rel="stylesheet", href="/public/style.css")
+  body
+    header
+      .logo
+        a(href="/") TOAN MOBILE
+      nav
+        ul
+          li: a(href="/") Trang chủ
+          li: a(href="/products") Sản phẩm
+          li: a(href="/contact" class="active") Liên hệ
+          if user
+            li: a(href="/cart") Giỏ hàng
+            li: a(href="/orders") Đơn hàng của tôi
+      .auth
+        if user
+          span Xin chào #{user.fullname}
+          if user.role == 'admin' || user.role == 'sale'
+            a(href="/admin") Quản trị
+            a(href="/logout") Đăng xuất
+        else
+          a(href="/login") Đăng nhập
+          span |
+          a(href="/register") Đăng ký
+
+    .container
+      h2 Thông tin liên hệ
+      .contact-info
+        p 📍 <strong>Địa chỉ:</strong> 8 ngõ 91, Trâu Quỳ, Gia Lâm, Hà Nội
+        p ☎️ <strong>Số điện thoại:</strong> 0327256169
+        p 📧 <strong>Email:</strong> admin@gmail.com
+        p 🕒 <strong>Giờ làm việc:</strong> 8:00 - 21:00 (Tất cả các ngày trong tuần)
+      
+    .form-container
+      h2 Liên hệ với Toàn Mobile
+      p.text-muted Điền góp ý của bạn bên dưới,chúng tôi sẽ phản hồi sớm nhất có thể.
+
+      form(action="/contact", method="post", class="contact-form")
+        .form-group
+          label Họ và tên
+          input(type="text", name="name", placeholder="Nhập họ tên của bạn", required)
+
+        .form-group
+          label Email
+          input(type="email", name="email", placeholder="Nhập email của bạn", required)
+
+        .form-group
+          label Nội dung
+          textarea(name="message", rows="5", placeholder="Nhập nội dung liên hệ", required)
+
+        button.btn-submit(type="submit") Gửi liên hệ
+      a.back-btn(href="/") Quay lại trang chủ
+
+
+    footer
+      p © 2025 Toàn Mobile. All rights reserved.

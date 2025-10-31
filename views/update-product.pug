@@ -1,0 +1,42 @@
+doctype html
+html
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title Cập nhật sản phẩm - Toàn Mobile
+    link(rel="stylesheet", href="/public/style.css")
+  body
+    header
+      .logo 
+        a(href="/") TOAN MOBILE
+      nav
+        ul
+          li: a(href="/") Trang chủ
+          li: a(href="/products") Sản phẩm
+          li: a(href="/admin" class="active") Quản trị
+
+    .form-container
+      h2 Cập nhật sản phẩm
+      form(action=`/admin/manage-products/update-product/${product._id}`, method="post", enctype="multipart/form-data")
+        .form-group
+          label Tên sản phẩm
+          input(type="text", name="name", value=product.name, required)
+
+        .form-group
+          label Mô tả sản phẩm
+          input(type="text", name="describe", value=product.describe, required)
+
+        .form-group
+          label Giá (VNĐ)
+          input(type="number", name="price", value=product.price, required)
+
+        .form-group
+          label Ảnh sản phẩm
+          input(type="file", name="image", accept="image/*")
+          if product.image
+            p Ảnh hiện tại:
+            img(src=product.image || "/public/uploads/no-image.png", alt=product.name, style="max-width:150px; border:1px solid #ccc; border-radius:8px; margin-top:5px;")
+
+        button.btn-submit(type="submit") Cập nhật sản phẩm
+
+      a.back-btn(href="/admin/manage-products") Quay lại

@@ -1,0 +1,47 @@
+doctype html
+html
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title Toàn Mobile - Đăng ký tài khoản
+    link(rel="stylesheet", href="/public/style.css")
+  body
+    header
+      .logo
+        a(href="/") TOÀN MOBILE
+      nav
+        ul
+          li: a(href="/") Trang chủ
+          li: a(href="/products") Sản phẩm
+          li: a(href="/cart") Giỏ hàng
+          li: a(href="/orders") Đơn hàng
+      .auth
+        a(href="/login") Đăng nhập
+        span |
+        a(href="/register") Đăng ký
+    main
+      .register-container
+        h2 Tạo tài khoản mới
+          form(action="/register" method="POST" class="register-form")
+            label(for="fullname") Họ và tên
+            input(type="text" id="fullname" name="fullname" placeholder="Nhập họ và tên" required)
+
+            label(for="email") Email
+            input(type="email" id="email" name="email" placeholder="Nhập email" required)
+
+            label(for="password") Mật khẩu
+            input(type="password" id="password" name="password" placeholder="Tạo mật khẩu" required maxlength="20")
+
+            label(for="confirmPassword") Xác nhận mật khẩu
+            input(type="password" id="confirmPassword" name="confirmPassword" placeholder="Nhập lại mật khẩu" required)
+
+            // Role mặc định ẩn là user
+            input(type="hidden" name="role" value="user")
+
+            button(type="submit") Đăng ký
+
+            p
+              | Đã có tài khoản?
+              a(href="/login") Đăng nhập
+    footer
+      p © 2025 Toàn Mobile. All rights reserved.

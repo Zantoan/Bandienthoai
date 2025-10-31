@@ -1,0 +1,47 @@
+doctype html
+html
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title Danh sách người dùng
+    link(rel="stylesheet", href="/public/style.css")
+  body
+    header
+      .logo TOÀN MOBILE
+      nav
+        a(href="/") Trang chủ
+        a(href="/products") Sản phẩm
+        a(href="/users" class="active") Quản lí người dùng
+        a(href="/admin") Quản trị
+      .auth
+        if user
+          span Xin chào #{user.fullname}
+          a(href="/logout") Đăng xuất
+        else
+          a(href="/login") Đăng nhập
+          span |
+          a(href="/register") Đăng ký
+
+    main
+      h2 Danh sách tài khoản
+      .actions
+        a.btn-add(href="/admin/users/create-user") Thêm user mới
+
+      if users && users.length
+        ul.user-list
+          each u, index in users
+            li.user-card
+              p #{index + 1}. #{u.fullname}
+              p Email: #{u.email}
+              p Vai trò: #{u.role}
+              .actions-user
+                a.edit(href=`/admin/users/update-user/${u._id}`) ✏️ Sửa
+                a.delete(
+                  href=`/admin/users/delete-user/${u._id}`
+                  onclick="return confirm('Bạn có chắc muốn xóa người dùng này?')"
+                ) 🗑️ Xóa
+      else
+        p Chưa có tài khoản nào.
+
+    footer
+      p © 2025 Toàn Mobile. All rights reserved.

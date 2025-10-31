@@ -1,0 +1,29 @@
+doctype html
+html
+  head
+    meta(charset="UTF-8")
+    title Thêm User
+    link(rel="stylesheet", href="/public/style.css")
+  body
+    .modal-overlay
+      .modal
+        h3  Thêm người dùng mới
+        form(method="POST", action="/admin/users/create-user")
+          label Họ tên:
+          input(type="text", name="fullname", required)
+
+          label Email:
+          input(type="email", name="email", required)
+
+          label Mật khẩu:
+          input(type="password", name="password", required)
+
+          label Vai trò:
+          select(name="role")
+            option(value="user") User
+            option(value="sale") Sale
+            option(value="admin") Admin
+
+          .modal-actions
+            button(type="submit") Thêm
+            a.btn-cancel(href="/admin/users") Hủy

@@ -1,0 +1,28 @@
+doctype html
+html
+  head
+    meta(charset="UTF-8")
+    title Cập nhật User
+    link(rel="stylesheet", href="/public/style.css")
+  body
+    .modal-overlay
+      .modal
+        h3 Cập nhật người dùng
+        form(method="POST", action=`/admin/users/update-user/${user._id}`)
+          label Họ tên:
+          input(type="text", name="fullname", value= user.fullname)
+
+          label Email:
+          input(type="email", name="email", value= user.email)
+
+          label Mật khẩu:
+          input(type="password", name="password", value= user.password)
+
+          label Vai trò:
+          select(name="role")
+            option(value="user", selected=user.role==="user") User
+            option(value="sale", selected=user.role==="sale") Sale
+            option(value="admin", selected=user.role==="admin") Admin
+          .modal-actions
+            button(type="submit") Lưu thay đổi
+            a.btn-cancel(href="/admin/users") Hủy
